@@ -1,0 +1,675 @@
+% Advanced Data Analytics, HEC Lausanne, Autumn 2026 -- semester project paper.
+% Compiles with the SIAM article class siamart171218 (Overleaf: "Template for SIAM Journals").
+% Every figure is produced by the code in this repository (outputs/figures/).
+\documentclass{siamart171218}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\graphicspath{{../outputs/figures/}{figures/}}
+
+% The SIAM class sets the text block to the left of a letter page; centre it.
+% Text width, fonts and layout are unchanged.
+\setlength{\hoffset}{49.5bp}
+% Let long code names wrap cleanly, without black overfull marks.
+\AtBeginDocument{\setlength{\emergencystretch}{3em}\setlength{\overfullrule}{0pt}}
+
+\newcommand{\gkm}{\,g/km}
+\newcommand{\COtwo}{CO$_2$}
+
+\headers{Cleaner cars or a different market?}{N. Bellouti}
+
+\title{Cleaner cars or a different market? Decomposing the fall in new-car
+\COtwo{} emissions in France, 2015--2024}
+
+\author{Nour Bellouti}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------------------
+\begin{abstract}
+The average new car sold in France emitted about 136\gkm{} of \COtwo{} in 2015
+once expressed on today's WLTP test, and 94\gkm{} in 2024. I ask where this
+42\gkm{} fall comes from: did cars of the same kind become cleaner, or did
+people buy different kinds of cars? Using EEA vehicle-level registration data
+for 2015, 2016 and 2024, I bridge the 2017--2020 change of test procedure with
+the TNO conversion formulas and apply a symmetric Kitagawa decomposition. The
+answer depends on what ``the same kind of car'' means. Grouped by powertrain,
+about four fifths of the fall is a mix effect ($-34.1$\gkm). More than half of it comes from the rise of electric cars and
+a third from the collapse of diesel, while cars within each powertrain
+improved only modestly ($-7.5$\gkm, and nothing at all for diesel).
+Getting this number right required correcting a labelling inconsistency in the
+2015 data, which I validate against Eurostat. Grouped by size, with segments learned by $k$-means on
+mass and power, the picture flips: 98\% of the fall happens within segments, even though the two heaviest
+segments grew from 13\% to 30\% of the market. The two results fit together.
+The fall comes mostly from new powertrains rather than from better
+combustion engines, and the change happened inside every size class, most of
+all among the heaviest cars. Grouped cross-validation of
+vehicle-level models confirms that mass and power are the strongest predictors
+of emissions, with gradient boosting reaching a weighted $R^2$ of 0.75 on car
+models it never saw.
+\end{abstract}
+
+\begin{keywords}
+\COtwo{} emissions, passenger cars, shift-share decomposition, $k$-means,
+grouped cross-validation, WLTP
+\end{keywords}
+
+\begin{AMS}
+62P20, 62H30, 62J07
+\end{AMS}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+
+Every year the European Environment Agency publishes one number per country:
+the average \COtwo{} emissions of the new passenger cars registered that
+year. For France it fell from 163\gkm{} in 2000 to 94\gkm{} in 2024
+\cite{eeasdg}, despite a stricter test along the way. It is
+tempting to read that curve as a story about engineers making better engines.
+It is also tempting to read it as a story about consumers switching to
+electric cars. Both are probably true to some extent, and the average alone
+cannot tell them apart.
+
+This distinction matters beyond curiosity. If cars of a given type keep getting cleaner, progress comes from engineering
+inside each technology. If the average falls because the sales mix changes,
+what matters is which technologies are offered and bought: fleet standards on
+manufacturers, taxes, bonuses, charging networks. When I first wrote my proposal I was also interested in
+what the European experience could teach countries whose car fleets are old.
+That question stays in the background of this paper, but data on
+\emph{new} cars can only say something about what is being sold, not about
+the cars already on the road, so I treat it as motivation rather than as
+something I can test.
+
+The project ended up narrower than planned. I wanted a Europe-wide panel; I
+finished with three years of French data. Section~\ref{sec:data} explains why:
+files too large to handle with ordinary tools, an EEA download portal that
+went offline in late November 2026, and a change of test procedure that I only
+discovered halfway through and that makes 2015 and 2024 numbers incomparable
+as published. Dealing with that last problem became a central part of the
+work.
+
+The contribution is a two-lens decomposition. I split the 2015--2024 change
+in the average once by \emph{powertrain} and once by \emph{size segment},
+where the segments are not imposed but learned from the data with $k$-means.
+The two lenses give opposite-looking answers, and reconciling them is, I
+think, the most interesting finding of the project.
+
+% ---------------------------------------------------------------------------
+\section{The research question and the relevant literature}
+
+\textbf{Research question.} \emph{What explains the change in the average
+\COtwo{} emissions of new passenger cars in France between 2015 and 2024: did
+cars of the same type become less polluting, or did the types of cars sold
+change?}
+
+The question is a classic one in demography and labour economics: an overall
+rate changes because the rates of subgroups change, or because the weights of
+the subgroups change. Kitagawa~\cite{kitagawa1955} gave the symmetric
+decomposition that I use, which splits a difference of two weighted averages
+into a composition part and a rate part without leaving an unexplained
+residual.
+
+Applied to cars, the closest study is Zhou and Kuosmanen~\cite{zhou2020},
+who decompose the decarbonisation of new cars into technology, consumer
+choice, vehicle attributes and fuel mix with a frontier model. Their
+framework motivated my distinction between a \emph{mix} channel and a
+\emph{within} channel; my data cannot support a frontier model, so I keep the
+simpler shift-share version. Weiss et al.~\cite{weiss2020} show for three popular compact cars in Germany
+that gains in efficiency have been partly eaten up by more mass and power. This is the reason I look at mass and power, both in the
+size segments and in the vehicle-level models.
+
+On the measurement side, EU type-approval moved from the NEDC to the WLTP test between 2017 and 2020;
+the fleet targets for manufacturers are set by Regulation (EU)
+2019/631~\cite{reg2019}. WLTP values are systematically higher. TNO~\cite{tno2021}, working for the
+Dutch government on EEA data, estimated simple relationships between the two
+values for petrol and diesel cars. I use those formulas to express 2015 and
+2016 emissions on the WLTP scale.
+
+On the methods side, everything here comes from the course: weighted linear
+regression, polynomial features, regularisation and cross-validation
+(lecture~4~\cite{ada4}), decision trees and ensembles (lecture~6~\cite{ada6}),
+and $k$-means with the elbow and silhouette criteria
+(lecture~12~\cite{ada12}).
+
+% ---------------------------------------------------------------------------
+\section{The methodology applied}\label{sec:method}
+
+\subsection{Registration-weighted averages}
+Each EEA record $i$ is a vehicle variant (or, in 2024, a single vehicle) with
+emissions $e_i$ and a number of registrations $r_i$. The national average for
+year $t$ is
+\begin{equation}
+\bar e_t = \frac{\sum_i r_i e_i}{\sum_i r_i}.
+\end{equation}
+Weighting matters a lot: in 2015 the unweighted mean over variants is
+131.2\gkm{} while the registration-weighted mean is 111.0\gkm, because the
+best-selling models are also among the cleanest. All averages, shares, fits
+and error metrics in this paper are registration-weighted.
+
+\subsection{Symmetric Kitagawa decomposition}
+Group the cars into categories $k$ with shares $s_{kt}$ and mean emissions
+$e_{kt}$, so that $\bar e_t = \sum_k s_{kt}e_{kt}$. Between years 0 and 1,
+\begin{equation}\label{eq:kitagawa}
+\Delta\bar e =
+\underbrace{\sum_k (s_{k1}-s_{k0})\,\frac{e_{k1}+e_{k0}}{2}}_{\text{mix effect}}
+\;+\;
+\underbrace{\sum_k (e_{k1}-e_{k0})\,\frac{s_{k1}+s_{k0}}{2}}_{\text{within effect}}.
+\end{equation}
+The identity is exact, and the code checks it numerically at every run (the
+error is below $10^{-12}$\gkm). The answer depends on the grouping, which is why I use two.
+
+One trap is worth spelling out. The mix term of a \emph{single} group in
+\eqref{eq:kitagawa} has no meaning on its own: a zero-emission group always
+gets zero, however fast it grows. Because the share changes sum to zero, I can
+subtract the emissions of the average car, $\tilde e = (\bar e_0+\bar e_1)/2$,
+from every group mean without changing the total. When I report the
+contribution of one group to the mix effect, I therefore use
+\begin{equation}\label{eq:relative}
+(s_{k1}-s_{k0})\left(\frac{e_{k1}+e_{k0}}{2}-\tilde e\right),
+\end{equation}
+which is negative when a cleaner-than-average group grows or a
+dirtier-than-average group shrinks.
+
+\subsection{Bridging the test-procedure change}
+2015 and 2016 records only carry NEDC values and 2024 records only WLTP
+values, so \eqref{eq:kitagawa} cannot be applied to them directly. For
+combustion cars I convert NEDC to estimated WLTP with the TNO relations
+\cite{tno2021}, where $m$ is the mass in kg:
+\begin{align}
+\text{petrol:}\quad & e^{\mathrm{WLTP}} \approx e^{\mathrm{NEDC}} + 15.8 + 0.0064\,m,\\
+\text{diesel:}\quad & e^{\mathrm{WLTP}} \approx e^{\mathrm{NEDC}} + 1.20 + 0.0176\,m.
+\end{align}
+Hybrids use the formula of their combustion fuel; LPG, E85 and natural gas use
+the petrol formula; battery-electric and hydrogen cars stay at 0\gkm. Because
+these formulas were estimated on a 2020 European fleet and not on French cars
+of 2015, I do not trust a single number: a \emph{low} scenario scales the
+correction term by 0.8 and a \emph{high} scenario by 1.2. They are
+sensitivity bounds, not confidence intervals. The 2015--2016 comparison, where
+both years are NEDC, serves as an unconverted control.
+
+\subsection{Learning size segments with $k$-means}
+Powertrain is the obvious grouping, but the question ``did cars of the same
+type get cleaner'' can also be read as ``did cars of the same size get
+cleaner''. Rather than imposing size classes, I let $k$-means
+\cite{ada12} find them. Features are standardised and every car is weighted
+by its registrations. For the 2015--2016 control I use mass, power and engine
+displacement. For 2015--2024 I drop displacement, because it is missing for
+every battery-electric car (301{,}639 of the 2024 records), and fit the
+segments on 2015 and 2024 pooled so that both years share the same
+definitions. I compare $k=2,\dots,10$ with the elbow of the weighted inertia
+and with the silhouette score on a seeded 10{,}000-car subsample.
+
+\subsection{Vehicle-level prediction models}
+To understand which characteristics drive emissions I model NEDC \COtwo{} in
+the 2015 cross-section. The predictors are mass, power, displacement and fuel
+type (plus make for the regularised and tree models). I compare a weighted
+mean baseline, weighted least squares, Ridge and Lasso on second-degree
+polynomial features, a random forest and a histogram gradient-boosting model
+\cite{ada4,ada6}. Many EEA rows are near-identical variants of the same model,
+so a random split would let a model be tested on cars it has practically seen.
+I therefore use \texttt{GroupKFold} with the commercial name as group: 5 outer
+folds for evaluation and, inside each training fold, 3 inner folds to choose
+the hyperparameters (nested cross-validation). The selection score, the fits
+and the reported metrics are all registration-weighted. Random seeds are
+fixed at 42.
+
+% ---------------------------------------------------------------------------
+\section{The data set: its source, and how it was cleaned}\label{sec:data}
+
+\subsection{What I planned and what I got}
+The plan was simple: take the EEA monitoring data~\cite{eea2024}, which list every new car
+registered in the EU with its emissions and characteristics, and follow
+several countries over 2015--2024. In practice the data fought back on three
+fronts.
+
+\emph{Size.} The EEA files are enormous. The France 2024 file alone is
+434\,MB and has 1{,}820{,}622 rows, one per car, which is already beyond
+Excel's limit of 1{,}048{,}576 rows; the Europe-wide files are many times
+larger. Opening them in Excel was impossible, and loading them naively in
+pandas was slow. I ended up reading every file in chunks of 100{,}000 to
+200{,}000 rows and keeping only the columns I use.
+
+\emph{Availability.} At the end of November 2026 the EEA download portal went
+offline, and it was still unavailable when I wrote this paper. At that point I
+had the French files for 2015, 2016 and 2024 and nothing else. Adding other
+countries or the missing years, which was the whole point of a European
+comparison, was no longer possible. I briefly considered changing topic. On
+7~December the teaching assistant advised me to keep the original question and
+narrow it to France, and to explain the outage in the paper, which is what I
+do here.
+
+\emph{Comparability.} Halfway through, I realised that the 2015 and 2016 files
+only contain NEDC values and the 2024 file only WLTP values. The official
+French series in Figure~\ref{fig:indicator} shows why this matters: it jumps
+from 110\gkm{} in 2016 to 134\gkm{} in 2017, not because cars got worse but
+because the EEA restates 2017--2019 on a WLTP-equivalent basis. Comparing my
+2015 mean (111\gkm, NEDC) with my 2024 mean (94\gkm, WLTP) directly would
+understate the true fall by more than half. This is what led to the TNO
+bridge of Section~\ref{sec:method}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{eea_co2_indicator_france.png}
+\caption{Official average \COtwo{} emissions of new cars in France (EEA SDG
+13.31). The jump in 2017 is a change of measurement, not of cars: from 2017
+the EEA reports WLTP-equivalent values. Any comparison across the dashed line
+needs a conversion.}
+\label{fig:indicator}
+\end{figure}
+
+\subsection{Sources}
+Table~\ref{tab:data} summarises the files. The EEA data are published under a
+CC~BY~4.0 licence, and the links and DOIs are in \texttt{SOURCES.md}. Because
+GitHub refuses files above 100\,MB, the repository holds a compressed extract
+of the 2024 file (23.6\,MB) with every row and the 20 columns the pipeline
+uses; the values are copied as text, unchanged, and
+\texttt{scripts/make\_2024\_extract.py} rebuilds it from the original.
+Eurostat's \texttt{road\_eqr\_carpda} table~\cite{eurostat} gives registrations by motor
+energy for 2013--2025 and serves as an independent check on market shares.
+
+\begin{table}[t]
+\centering
+\caption{Data used. EEA rows are final-status French records; registrations
+are the sum of the weights $r_i$.}
+\label{tab:data}
+\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Source & Year & Rows & Registrations & Test \\
+\midrule
+EEA vehicle data & 2015 & 28{,}051 & 2{,}010{,}922 & NEDC \\
+EEA vehicle data & 2016 & 30{,}404 & 2{,}167{,}061 & NEDC \\
+EEA vehicle data & 2024 & 1{,}820{,}622 & 1{,}820{,}622 & WLTP \\
+EEA SDG 13.31 & 2000--2025 & \multicolumn{2}{r}{country averages} & mixed \\
+Eurostat \texttt{road\_eqr\_carpda} & 2013--2025 & \multicolumn{2}{r}{counts by energy} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cleaning}
+My rule was to never delete a source row silently. Every file is audited
+before use, and the audit tables are written to \texttt{outputs/tables/}.
+The main points:
+\begin{itemize}
+\item All rows are final-status, French and from the expected year; there are
+no duplicate IDs and no negative registration weights in any of the three
+files.
+\item The 2024 file looked broken at first: 65{,}636 lines seemed to have 38
+fields instead of 37. The cause was a comma inside a quoted type-approval code
+such as \texttt{"XPA1F(EU,M)"}. A proper CSV parser reads them correctly, and
+a test in the repository checks it.
+\item Missing values stay missing. Power is missing for 7 of the 2015 rows and
+displacement for 150; displacement is missing for all battery-electric cars
+in 2024. Each analysis uses the cars for which its variables exist and reports
+its coverage; the decompositions cover 100\% of registrations.
+\item Fuel labels changed across years: a plug-in hybrid is \texttt{petrol-electric} in 2015 but \texttt{petrol/electric} in 2024. I map them explicitly into nine powertrain groups;
+plug-in and full hybrids are grouped by fuel because the 2015 labels do not
+separate them reliably.
+\item Hybrids are labelled differently across years, and I only noticed it
+when a result looked strange (Section~\ref{sec:results}). In the 2015 and 2016
+files, only plug-in hybrids carry a hybrid label; full hybrids such as the
+Toyota Yaris Hybrid are recorded as ordinary petrol cars, while in 2024 they
+have their own fuel-mode code. I flag them with a simple rule (Toyota hybrid
+engine sizes of 1.5, 1.8 and 2.5\,l, Lexus, and models with ``hybrid'' in their
+name). The rule flags 1.87\% of 2015 registrations and 2.18\% of 2016
+registrations, against 1.91\% and 2.33\% of petrol full hybrids in Eurostat,
+which gives me reasonable confidence that it catches almost all of them. I
+report results both with the labels as recorded and with this correction.
+\item The Eurostat workbook contains 416 empty placeholder cells
+(``\texttt{:}''). They are kept as missing, never as zeros.
+\item EEA and Eurostat totals differ: EEA counts 6.6\%, 9.2\% and 2.2\% more
+cars than Eurostat in 2015, 2016 and 2024. I report the gap rather than force
+the two sources to agree, and I take all shares from the EEA data so that
+shares and emissions come from the same cars.
+\item For the vehicle-level models I drop 153 of the 28{,}051 2015 rows that
+lack a positive mass, power or displacement, leaving 27{,}898 rows,
+1{,}992{,}709 registrations and 721 commercial models.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{The implementation}
+
+The code is written in Python, mainly with pandas, scikit-learn, statsmodels and matplotlib, and is organised by stage. Four scripts in \texttt{scripts/} prepare the data, run
+the descriptive analysis, fit the models and run the robustness analyses; the
+four numbered notebooks in \texttt{notebooks/} run the same stages from top to
+bottom and show the results. Code used in several places lives in
+\texttt{src/}: reading and auditing the EEA files (\texttt{io.py},
+\texttt{quality.py}, \texttt{cleaning.py}), the decomposition
+(\texttt{analysis.py}), the TNO bridge (\texttt{tno.py}), the segments
+(\texttt{segmentation.py}), the cross-validation (\texttt{model\_selection.py})
+and all figures (\texttt{figures.py}). A single command,
+\texttt{python run\_project.py}, rebuilds every table and figure in this
+paper and then runs ten validation checks (for example, that the
+decomposition adds up and that no commercial model appears in both a
+training and a test fold). Thirteen automated tests run with
+\texttt{pytest}.
+
+Two choices were imposed by the data. First, everything that touches the
+2024 file reads it in chunks and aggregates as it goes, so the pipeline runs
+on an ordinary laptop. Second, all paths are relative to the project root,
+so the repository runs unchanged on another machine. I checked this by
+exporting only the versioned files to an empty folder, installing the
+requirements in a fresh virtual environment and rerunning everything: the
+results were identical.
+
+One technical detail took some time. Scikit-learn's grid search scores
+models with an \emph{unweighted} error by default, while my fits and metrics
+are weighted. I used scikit-learn's metadata routing to pass the registration
+weights to the scorer as well, so that hyperparameters are chosen by the same
+criterion as the one I report.
+
+% ---------------------------------------------------------------------------
+\section{Results}\label{sec:results}
+
+\subsection{A market turned upside down}
+Figure~\ref{fig:mix} shows how much the French market changed. In 2015 conventional diesel cars made up 58.8\% of new registrations and
+conventional petrol 38.1\%; together they were almost the whole market. By
+2024 diesel had fallen to 7.8\%. Petrol hybrids went from 2.2\% to 38.5\% and
+are now the largest group, battery-electric cars went from 0.9\% to 16.5\%,
+and LPG and E85 cars, almost absent in 2015, reached 3.2\% and 1.5\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{tno_01_evolution_mix_motorisations.pdf}
+\caption{Powertrain shares of new registrations in France (EEA,
+registration-weighted), with the 2015 and 2016 full hybrids moved out of the
+petrol group as described in Section~\ref{sec:data}.}
+\label{fig:mix}
+\end{figure}
+
+\subsection{The control: one year, same test}
+Between 2015 and 2016, both on NEDC, the average fell from 110.99 to
+109.81\gkm{} ($-1.18$\gkm). Grouped by powertrain (labels as recorded), the mix effect is $+0.07$
+and the within effect $-1.25$\gkm: over a single year, before the diesel
+collapse, the small improvement came from cars within each group. This
+result does not depend on how I group the cars. Four different powertrain
+classifications, including the main one, give mix effects between $-0.04$
+and $+0.07$\gkm, and
+$k$-means segments with any $k$ from 2 to 10 attribute between 100\% and
+136\% of the change to the within effect.
+
+\subsection{Main result: 2015--2024 through two lenses}
+On the WLTP scale, the 2015 average is 135.8\gkm{} in the central scenario
+(130.8 low, 140.7 high), against an observed 94.1\gkm{} in 2024: a fall of
+41.6\gkm{} (36.7 to 46.6). Figure~\ref{fig:twolenses} decomposes it by powertrain and by size.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{decomposition_powertrain_vs_segment_2015_2024.pdf}
+\caption{Kitagawa decomposition of the 2015--2024 change in average \COtwo{},
+by powertrain with the EEA labels as recorded (left), by powertrain with the
+2015 full hybrids reclassified (centre), and by $k$-means size segment
+(right). Bars: central TNO scenario; whiskers: low and high scenarios. All
+three explain the same total.}
+\label{fig:twolenses}
+\end{figure}
+
+\textbf{By powertrain}, my first run gave a striking answer: a mix effect of
+$-41.8$\gkm{} and a within effect of only $+0.1$\gkm, as if no car had
+improved at all in nine years. One number in the detail looked wrong: the
+average petrol hybrid seemed to have \emph{risen} from 70\gkm{} to 96\gkm. Looking
+at the 2015 cars in that group explained it: they were plug-in hybrids (Golf GTE, A3 e-tron, Outlander), and the full hybrids were hiding among the
+conventional petrol cars, as described in Section~\ref{sec:data}. Once they
+are moved to the hybrid group, the decomposition becomes $-34.1$\gkm{} of mix
+effect and $-7.5$\gkm{} of within effect, so 82\% versus 18\%
+(Table~\ref{tab:powertrain}). This corrected version is the one I believe.
+
+\begin{table}[t]
+\centering
+\caption{Kitagawa decomposition by powertrain, 2015--2024, with 2015 full
+hybrids reclassified. Shares in \%, emissions and contributions in g/km,
+central scenario; groups below 1\% in both years are not shown. Mix
+contributions are relative to the average car, equation~\eqref{eq:relative}.}
+\label{tab:powertrain}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Share} & \multicolumn{2}{c}{Mean \COtwo} & \multicolumn{2}{c}{Contribution} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Powertrain & 2015 & 2024 & 2015 & 2024 & Mix & Within \\
+\midrule
+Battery-electric & 0.9 & 16.5 & 0.0 & 0.0 & $-18.0$ & $0.0$ \\
+Diesel, conventional & 58.8 & 7.8 & 136.5 & 138.4 & $-11.5$ & $+0.6$ \\
+Petrol hybrid (HEV and PHEV) & 2.2 & 38.5 & 107.4 & 95.8 & $-4.8$ & $-2.4$ \\
+Petrol, conventional & 38.1 & 31.2 & 139.3 & 127.2 & $-1.3$ & $-4.2$ \\
+Diesel hybrid & 0.0 & 1.2 & 83.2 & 96.6 & $-0.3$ & $+0.1$ \\
+LPG & 0.1 & 3.2 & 159.2 & 115.6 & $+0.7$ & $-0.7$ \\
+E85 & 0.0 & 1.5 & 250.8 & 123.7 & $+1.1$ & $-0.9$ \\
+\midrule
+All cars & & & 135.8 & 94.1 & $-34.1$ & $-7.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table tells a clear story. More than half of the mix effect
+($-18.0$\gkm) comes from electric cars, which grew from 0.9\% to 16.5\% of
+sales at zero test emissions. The collapse of diesel adds $-11.5$\gkm{} and
+the growth of petrol hybrids another $-4.8$\gkm. Hybrids gained by far the
+most market share, but they emit only a little less than the average car of
+the period, so they matter less than their numbers suggest. Within groups, the conventional diesel car did not
+improve at all (136.5 to 138.4\gkm). Conventional petrol cars and hybrids
+improved by about 12\gkm{} each, which is where most of the $-7.5$\gkm{} comes
+from. The mix effect hardly moves across the conversion scenarios ($-33.7$ to
+$-34.5$); the within effect is the uncertain part ($-3.0$ to $-12.0$\gkm), as
+expected, since it is exactly what the TNO correction shifts; the uncorrected
+labels show the same pattern. Whatever the scenario, the mix effect accounts for 74\% to 92\% of
+the fall.
+
+
+\textbf{By size segment}, the result looks like the opposite. On the
+2015--2016 sample the elbow criterion picks $k=4$ segments, and I keep the
+same $k$ for 2015--2024. The silhouette prefers $k=2$, which only separates
+small from large cars and is too coarse for the question
+(Figure~\ref{fig:kselection}). Table~\ref{tab:segments} describes them. Now the
+mix effect is only $-0.6$\gkm{} and the within effect $-41.0$\gkm, or 98\% of the fall (98\% to 99\% across the three scenarios).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{kmeans_k_selection.png}
+\caption{Choice of the number of $k$-means segments (2015--2016 control
+sample): weighted inertia (left) and silhouette score (right).}
+\label{fig:kselection}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Size segments learned by $k$-means ($k=4$, mass and power) and their
+contribution to the 2015--2024 change, central scenario. Emissions in g/km,
+2015 converted to WLTP; BEV and PHEV = battery-electric and plug-in hybrid
+shares within the segment; mix relative to the average car.}
+\label{tab:segments}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Share (\%)} & \multicolumn{2}{c}{Mean \COtwo} & \multicolumn{2}{c}{2024 (\%)} & \multicolumn{2}{c}{Contribution} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Segment (2024 profile) & 2015 & 2024 & 2015 & 2024 & BEV & PHEV & Mix & Within \\
+\midrule
+S1 (1{,}179\,kg, 66\,kW) & 46.4 & 33.2 & 125.5 & 110.5 & 4.6 & 0.0 & $-0.4$ & $-5.9$ \\
+S2 (1{,}428\,kg, 88\,kW) & 40.9 & 36.3 & 137.6 & 109.1 & 10.7 & 0.2 & $-0.4$ & $-11.0$ \\
+S3 (1{,}784\,kg, 123\,kW) & 11.1 & 23.5 & 161.8 & 70.4 & 28.1 & 25.1 & $+0.1$ & $-15.8$ \\
+S4 (2{,}173\,kg, 251\,kW) & 1.6 & 7.0 & 210.8 & 17.5 & 65.3 & 31.5 & $0.0$ & $-8.2$ \\
+\midrule
+Total & & & 135.8 & 94.1 & & & $-0.6$ & $-41.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Reconciling the two lenses.} The decompositions are not in
+conflict; they answer two different questions. Buyers did move towards bigger and heavier cars: the two heaviest segments
+went from 12.7\% to 30.4\% of the market. With the emissions of 2015, that move
+alone would have \emph{raised} the average by 8.6\gkm, the kind of offsetting
+that Weiss et al.~\cite{weiss2020} warn about. With the emissions of 2024 it
+\emph{lowers} the average by 9.9\gkm, because large cars have become the
+cleanest on the test. The symmetric formula averages the two, which is why the
+mix effect is close to zero. What changed is what sits inside each size
+class. In 2024, 65\% of the cars in the heaviest segment are battery-electric
+and 32\% are plug-in hybrids; in the next one the figures are 28\% and 25\%.
+In the two lighter segments the change is mostly full and mild hybrids. So, compared with a car of the
+same size, the 2024 car is much cleaner; compared with a car of the same
+powertrain, it is only slightly cleaner. Most of the improvement did not come
+from better combustion engines but from changing the powertrain, and that
+change happened inside every size class, most of all among the biggest cars.
+
+\subsection{What drives emissions at the level of a car}
+Figure~\ref{fig:cv} reports the grouped cross-validation on 2015 cars.
+Every model beats the weighted mean baseline (weighted RMSE 20.8\gkm) by a
+wide margin. Weighted least squares reaches 13.3\gkm{} and a weighted $R^2$ of
+0.55; adding squared and interaction terms with a penalty lowers the error to
+11.2--11.3\gkm{} ($R^2 \approx 0.68$), and Lasso keeps only 36 to 60 of the
+polynomial terms depending on the fold. Gradient boosting is the best model
+with 9.9\gkm{} and $R^2 = 0.75$, which suggests interactions that a quadratic
+model does not fully capture. The random forest is less accurate on average
+and the most unstable across folds (standard deviation of RMSE 3.0\gkm),
+probably because a few very large commercial models dominate some folds.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{model_groupkfold_cv.png}
+\caption{Grouped 5-fold cross-validation by commercial model, 2015 (NEDC).
+Bars: mean over outer folds; error bars: one standard deviation.}
+\label{fig:cv}
+\end{figure}
+
+The models agree on what matters. In the weighted linear model, holding the
+other variables fixed, 100\,kg of extra mass goes with about $+5$\gkm{}
+($0.050$\gkm{} per kg, 95\% interval 0.045--0.055) and 10\,kW of extra power
+with $+1.4$\gkm. Permutation importance in the random forest ranks mass
+first (shuffling it raises the weighted RMSE by 13.9\gkm), then power (9.1),
+fuel type (5.0) and displacement (4.9); the make adds almost nothing (0.1).
+This is consistent with the segment analysis: with 2015 technology, heavier
+cars mean higher emissions, and it took a change of powertrain to break that
+link.
+These are associations in a cross-section, not causal effects.
+
+\subsection{Limitations}
+I want to be clear about what this paper can and cannot claim. The 2015
+values on the WLTP scale are estimates: the TNO formulas come from a 2020
+European fleet, and the $\pm20\%$ scenarios are judgement, not statistical
+intervals. The mix effect by powertrain is robust to them; the within effect
+by powertrain is not. The reclassification of 2015 full hybrids relies on a
+rule based on make, name and engine size; it matches Eurostat's count closely
+but may misplace some cars. Hybrids are pooled by fuel, which hides the shift
+from plug-in to full hybrids inside that group. Electric cars count as 0\gkm, which is the regulatory convention but ignores
+electricity generation and battery production. Test values also differ from
+real-world emissions, and the gap is known to be larger for plug-in hybrids;
+since these are concentrated in the heaviest segments, the improvement of
+large cars is probably overstated. Finally, with three years
+and one country I cannot say when the shift happened between 2016 and 2024,
+or whether France is typical of Europe.
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+
+Between 2015 and 2024 the average \COtwo{} emissions of new cars in France
+fell by about 42\gkm{} on a common WLTP scale. Asking whether this came from
+cleaner cars or from a different market, I find that the answer depends on
+how ``the same car'' is defined. Within a powertrain, cars improved only
+modestly, and about four fifths of the fall is a change in the powertrain mix,
+above all the rise of electric cars and the collapse of diesel. Within a size class, cars improved
+dramatically, because the powertrains inside each class changed, and this happened even as
+buyers moved to heavier cars. Both lenses point to the same mechanism: the
+decline came mainly from switching technologies, much less from refining the
+old ones. Along the way, the project taught me how much the answer depends on
+details of the data, such as how a hybrid is labelled in a given year.
+
+For policy, this suggests that the shift in powertrains did most of the work
+in France. My data cannot say whether it was driven by demand, through taxes
+and bonuses, or by supply, through the EU targets on manufacturers. They do
+suggest that the gains are fragile if the move to heavier cars continues
+without electrification. For the countries with
+older fleets that motivated my proposal, the European experience shows what
+can happen to new sales, but not how fast an old fleet renews itself; that
+would need data on the cars in use, which this project does not have.
+
+With more time and a working EEA portal, the natural next steps are clear:
+add the years 2017--2023 to see when the shift happened, extend the analysis to
+other countries for the comparison I originally planned, and separate plug-in
+from full hybrids. The pipeline is written so that new files can be dropped
+in and the same analysis rerun.
+
+% ---------------------------------------------------------------------------
+\begin{thebibliography}{9}
+
+\bibitem{eea2024}
+{\sc European Environment Agency}, \emph{Monitoring of \COtwo{} emissions from
+passenger cars -- Regulation (EU) 2019/631}, final data 2015, 2016 and 2024,
+CC BY 4.0. Links and DOIs in \texttt{SOURCES.md}.
+
+\bibitem{eeasdg}
+{\sc European Environment Agency}, \emph{Average \COtwo{} emissions per km from
+new passenger cars} (SDG 13.31), 2000--2025.
+
+\bibitem{eurostat}
+{\sc Eurostat}, \emph{New passenger cars by type of motor energy}
+(\texttt{road\_eqr\_carpda}), extracted 15 November 2026.
+
+\bibitem{ada4}
+{\sc D.~Karyampas}, \emph{Advanced Data Analytics, Lecture 4: Supervised
+machine learning (regression)}, HEC Lausanne, 2026. Slides by S.~Scheidegger
+(2023--2025), adapted with permission.
+
+\bibitem{ada6}
+{\sc D.~Karyampas}, \emph{Advanced Data Analytics, Lecture 6:
+Classification, decision trees and combining models}, HEC Lausanne, 2026.
+
+\bibitem{ada12}
+{\sc D.~Karyampas}, \emph{Advanced Data Analytics, Lecture 12: Clustering
+($k$-means, Gaussian mixtures, hierarchical clustering)}, HEC Lausanne, 2026.
+
+\bibitem{kitagawa1955}
+{\sc E.~M. Kitagawa}, \emph{Components of a difference between two rates},
+Journal of the American Statistical Association, 50 (1955), pp.~1168--1194.
+
+\bibitem{reg2019}
+{\sc European Parliament and Council}, \emph{Regulation (EU) 2019/631 setting
+\COtwo{} emission performance standards for new passenger cars and for new
+light commercial vehicles}, Official Journal of the European Union, L 111,
+2019.
+
+\bibitem{tno2021}
+{\sc TNO}, \emph{Trends in energy efficiency of conventional petrol and diesel
+passenger cars}, Report 2021 R11642, Appendix B, 2021.
+
+\bibitem{weiss2020}
+{\sc M.~Weiss, L.~Irrgang, A.~T. Kiefer, J.~R. Roth, and E.~Helmers},
+\emph{Mass- and power-related efficiency trade-offs and \COtwo{} emissions of
+compact passenger cars}, Journal of Cleaner Production, 243 (2020), 118326.
+
+\bibitem{zhou2020}
+{\sc X.~Zhou and T.~Kuosmanen}, \emph{What drives decarbonization of new
+passenger cars?}, European Journal of Operational Research, 284 (2020),
+pp.~1043--1057.
+
+\end{thebibliography}
+
+% ---------------------------------------------------------------------------
+\appendix
+\section{Declaration of tools used}
+
+\textbf{Generative AI.}
+\begin{itemize}
+\item \emph{OpenAI ChatGPT and Codex} (in VS Code): first versions of the data
+preparation, analysis and modelling scripts, the automated checks, and an
+early draft of the research note.
+\item \emph{Anthropic Claude} (chat and Claude Code in VS Code): review of the
+code; the 2024 extract script; the nested grouped cross-validation with
+Ridge, Lasso and gradient boosting; the $k$-means segmentation; integrating
+the TNO analysis into the main pipeline; the rule and sensitivity analysis for
+2015 full hybrids; portability fixes and simplification of the repository;
+translation of figure labels; and drafting the text of
+this paper from my results and notes, which I then revised.
+\end{itemize}
+All analytical choices were discussed and checked by me, and I can explain
+every step of the code and of the results.
+
+\textbf{Code and material not written by me.} No code was copied from other
+repositories, forums or students. The NEDC-to-WLTP formulas come from
+TNO~\cite{tno2021}. The modelling approach follows the course
+lectures~\cite{ada4,ada6,ada12}. Published libraries (pandas, NumPy,
+scikit-learn, statsmodels, matplotlib, openpyxl, pytest) are used as intended.
+
+\end{document}

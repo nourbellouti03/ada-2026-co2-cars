@@ -1,0 +1,295 @@
+{
+  "project_question": "Are lower average emissions of new passenger cars explained by vehicle-level efficiency gains or by a changing powertrain mix?",
+  "main_market_structure_changes_france_2015_to_2024": [
+    {
+      "powertrain": "Petrol - conventional",
+      "share_2015_pct": 39.02537814867654,
+      "share_2024_pct": 29.761896743340184,
+      "share_change_pp": -9.263481405336353
+    },
+    {
+      "powertrain": "Diesel - conventional",
+      "share_2015_pct": 56.75042637982981,
+      "share_2024_pct": 8.544269693193682,
+      "share_change_pp": -48.20615668663613
+    },
+    {
+      "powertrain": "Petrol - full hybrid",
+      "share_2015_pct": 1.9059191646401366,
+      "share_2024_pct": 32.88378854724458,
+      "share_change_pp": 30.977869382604442
+    },
+    {
+      "powertrain": "Battery electric",
+      "share_2015_pct": 0.9155304048447989,
+      "share_2024_pct": 16.561310746640622,
+      "share_change_pp": 15.645780341795824
+    },
+    {
+      "powertrain": "Petrol - plug-in hybrid",
+      "share_2015_pct": 0.29619945404296083,
+      "share_2024_pct": 7.862346905555742,
+      "share_change_pp": 7.566147451512781
+    }
+  ],
+  "eea_average_emissions": [
+    {
+      "year": 2015,
+      "protocol": "NEDC",
+      "registrations": 2010922,
+      "valid_registrations": 2010922,
+      "mean_co2_g_km": 110.99023830859676,
+      "coverage_pct": 100.0
+    },
+    {
+      "year": 2016,
+      "protocol": "NEDC",
+      "registrations": 2167061,
+      "valid_registrations": 2167061,
+      "mean_co2_g_km": 109.80859975792099,
+      "coverage_pct": 100.0
+    },
+    {
+      "year": 2024,
+      "protocol": "WLTP",
+      "registrations": 1820622,
+      "valid_registrations": 1820622,
+      "mean_co2_g_km": 94.11581811051389,
+      "coverage_pct": 100.0
+    }
+  ],
+  "protocol_warning": "2015/2016 detailed rows are NEDC; 2024 detailed rows are WLTP. Do not form a direct 2015-2024 emissions change from these values.",
+  "valid_short_decomposition": {
+    "year0": 2015,
+    "year1": 2016,
+    "protocol": "NEDC",
+    "mean_year0_g_km": 110.99023830859674,
+    "mean_year1_g_km": 109.80859975792096,
+    "total_change_g_km": -1.1816385506757854,
+    "mix_effect_g_km": 0.06825435154670538,
+    "within_effect_g_km": -1.2498929022224827,
+    "mix_effect_pct_of_total": -5.7762461716969495,
+    "within_effect_pct_of_total": 105.77624617169627,
+    "decomposition_check_g_km": -1.1816385506757774,
+    "registrations_year0": 2010922.0,
+    "registrations_year1": 2167061.0
+  },
+  "fixed_2024_wltp_intensity_mix_counterfactual": [
+    {
+      "geo": "France",
+      "year": 2015,
+      "total_registrations": 1886229.0,
+      "matched_registrations": 1884373.0,
+      "matched_coverage_pct": 99.9016026155891,
+      "counterfactual_mean_g_km": 131.8984295047391,
+      "reference_intensity_year": 2024,
+      "counterfactual_definition": "Fixed 2024 WLTP intensity by matched powertrain; shares renormalised to matched categories"
+    },
+    {
+      "geo": "France",
+      "year": 2024,
+      "total_registrations": 1781580.0,
+      "matched_registrations": 1724936.0,
+      "matched_coverage_pct": 96.82057499522895,
+      "counterfactual_mean_g_km": 93.10991383304805,
+      "reference_intensity_year": 2024,
+      "counterfactual_definition": "Fixed 2024 WLTP intensity by matched powertrain; shares renormalised to matched categories"
+    }
+  ],
+  "vehicle_level_models": [
+    {
+      "model": "Weighted mean baseline",
+      "weighted_RMSE_g_km": 17.08912185703922,
+      "weighted_MAE_g_km": 12.659992129352817,
+      "weighted_R2": -0.0015507048289140624,
+      "RMSE_g_km": 36.17101336136235,
+      "MAE_g_km": 23.711582485288417,
+      "R2": -0.27943715686602655
+    },
+    {
+      "model": "OLS",
+      "weighted_RMSE_g_km": 11.918952087630931,
+      "weighted_MAE_g_km": 8.129495042051113,
+      "weighted_R2": 0.5127974018048909,
+      "RMSE_g_km": 18.43868391154822,
+      "MAE_g_km": 13.592145558572312,
+      "R2": 0.6675261857048749
+    },
+    {
+      "model": "Weighted least squares",
+      "weighted_RMSE_g_km": 10.92428217422178,
+      "weighted_MAE_g_km": 7.543888401134566,
+      "weighted_R2": 0.5907211838513715,
+      "RMSE_g_km": 16.685665178604314,
+      "MAE_g_km": 11.785515353363486,
+      "R2": 0.727739488403137
+    },
+    {
+      "model": "Random forest",
+      "weighted_RMSE_g_km": 10.445608884246665,
+      "weighted_MAE_g_km": 6.826824996643142,
+      "weighted_R2": 0.6258024250307804,
+      "RMSE_g_km": 17.795562502381465,
+      "MAE_g_km": 11.599731346854904,
+      "R2": 0.6903143744434083
+    }
+  ],
+  "evidence_limit": "Raw EEA vehicle-level data are reprocessed for 2015, 2016 and 2024. Protocol-consistent historical decompositions are restricted to years with the same emissions test procedure.",
+  "vehicle_level_permutation_importance": [
+    {
+      "feature": "mass",
+      "permutation_importance_weighted_rmse": 13.928559102287291,
+      "permutation_std": 0.7675357866422335,
+      "repeats": 8
+    },
+    {
+      "feature": "power",
+      "permutation_importance_weighted_rmse": 9.090746824033197,
+      "permutation_std": 0.8087371810001872,
+      "repeats": 8
+    },
+    {
+      "feature": "Ft",
+      "permutation_importance_weighted_rmse": 4.9698892406970465,
+      "permutation_std": 0.5243597270418111,
+      "repeats": 8
+    },
+    {
+      "feature": "displacement",
+      "permutation_importance_weighted_rmse": 4.851374732283464,
+      "permutation_std": 0.4989343799155122,
+      "repeats": 8
+    },
+    {
+      "feature": "Mk",
+      "permutation_importance_weighted_rmse": 0.11519706138403163,
+      "permutation_std": 0.06475769537322681,
+      "repeats": 8
+    }
+  ],
+  "vehicle_level_model_metadata": {
+    "sample_rows": 27898,
+    "train_rows": 22144,
+    "test_rows": 5754,
+    "sample_registrations": 1992709,
+    "train_registrations": 1584784,
+    "test_registrations": 407925,
+    "unique_commercial_names": 721,
+    "train_unique_commercial_names": 576,
+    "test_unique_commercial_names": 145,
+    "train_test_commercial_name_overlap": 0,
+    "test_split": "20% of commercial names held out; random_state=42",
+    "measurement_protocol": "NEDC; 2015 only",
+    "excluded_rows_invalid_outcome_weight_or_characteristics": 153,
+    "excluded_nonnegative_registrations": 18213.0,
+    "predictors": "CO2 ~ mass + power + displacement + fuel type; RF also includes make",
+    "pooled_country_model": false,
+    "country_codes": "single country",
+    "linear_formula": "co2 ~ mass + power + displacement + C(Ft)"
+  },
+  "vehicle_level_groupkfold_cv": [
+    {
+      "model": "Gradient boosting (histogram)",
+      "weighted_RMSE_g_km_mean": 9.926157355793459,
+      "weighted_RMSE_g_km_std": 1.3853099315314201,
+      "weighted_MAE_g_km_mean": 7.394545789269344,
+      "weighted_MAE_g_km_std": 1.13318542209236,
+      "weighted_R2_mean": 0.7460513284402094,
+      "weighted_R2_std": 0.061048802099111274,
+      "RMSE_g_km_mean": 12.876208175957814,
+      "RMSE_g_km_std": 1.3472134007462007,
+      "MAE_g_km_mean": 9.319706784698479,
+      "MAE_g_km_std": 1.0226467176690524,
+      "R2_mean": 0.8528371107842896,
+      "R2_std": 0.03339100450888181,
+      "n_folds": 5,
+      "cv_design": "GroupKFold by commercial name, 5 outer folds; hyperparameters by inner 3-fold GroupKFold; random_state=42; registration-weighted fit and metrics"
+    },
+    {
+      "model": "Lasso, polynomial degree 2",
+      "weighted_RMSE_g_km_mean": 11.179933204881587,
+      "weighted_RMSE_g_km_std": 1.31612447220776,
+      "weighted_MAE_g_km_mean": 8.148843245279656,
+      "weighted_MAE_g_km_std": 1.1378820702548378,
+      "weighted_R2_mean": 0.6809657623026926,
+      "weighted_R2_std": 0.047585073443059865,
+      "RMSE_g_km_mean": 14.922888835049033,
+      "RMSE_g_km_std": 0.9501978590387513,
+      "MAE_g_km_mean": 10.528142561632771,
+      "MAE_g_km_std": 0.7432710023440842,
+      "R2_mean": 0.8046391925944031,
+      "R2_std": 0.016563669435495136,
+      "n_folds": 5,
+      "cv_design": "GroupKFold by commercial name, 5 outer folds; hyperparameters by inner 3-fold GroupKFold; random_state=42; registration-weighted fit and metrics"
+    },
+    {
+      "model": "Ridge, polynomial degree 2",
+      "weighted_RMSE_g_km_mean": 11.258461351987489,
+      "weighted_RMSE_g_km_std": 1.2577979065194902,
+      "weighted_MAE_g_km_mean": 8.196642827337117,
+      "weighted_MAE_g_km_std": 1.13669168521003,
+      "weighted_R2_mean": 0.6755703669489618,
+      "weighted_R2_std": 0.05219923813753558,
+      "RMSE_g_km_mean": 15.031600520998216,
+      "RMSE_g_km_std": 0.9664170919290007,
+      "MAE_g_km_mean": 10.615870337328161,
+      "MAE_g_km_std": 0.8065295526535199,
+      "R2_mean": 0.8014702074383109,
+      "R2_std": 0.02106078464455944,
+      "n_folds": 5,
+      "cv_design": "GroupKFold by commercial name, 5 outer folds; hyperparameters by inner 3-fold GroupKFold; random_state=42; registration-weighted fit and metrics"
+    },
+    {
+      "model": "Random forest",
+      "weighted_RMSE_g_km_mean": 11.987292189909898,
+      "weighted_RMSE_g_km_std": 2.9848740427285874,
+      "weighted_MAE_g_km_mean": 8.238197344586888,
+      "weighted_MAE_g_km_std": 1.7831453381573081,
+      "weighted_R2_mean": 0.6319926981127933,
+      "weighted_R2_std": 0.12483886363668928,
+      "RMSE_g_km_mean": 15.899708661167974,
+      "RMSE_g_km_std": 1.5221788592248668,
+      "MAE_g_km_mean": 10.697489369647238,
+      "MAE_g_km_std": 0.853161024187427,
+      "R2_mean": 0.7744506333916912,
+      "R2_std": 0.056364496365981925,
+      "n_folds": 5,
+      "cv_design": "GroupKFold by commercial name, 5 outer folds; hyperparameters by inner 3-fold GroupKFold; random_state=42; registration-weighted fit and metrics"
+    },
+    {
+      "model": "Weighted least squares",
+      "weighted_RMSE_g_km_mean": 13.28243096966769,
+      "weighted_RMSE_g_km_std": 2.5959315962642937,
+      "weighted_MAE_g_km_mean": 9.798868024542177,
+      "weighted_MAE_g_km_std": 2.03338906972229,
+      "weighted_R2_mean": 0.5498253460457684,
+      "weighted_R2_std": 0.11867607890364949,
+      "RMSE_g_km_mean": 17.850831228064322,
+      "RMSE_g_km_std": 1.2395786136210285,
+      "MAE_g_km_mean": 11.932091050043999,
+      "MAE_g_km_std": 0.5950813433617725,
+      "R2_mean": 0.7195488508748997,
+      "R2_std": 0.03653873816452938,
+      "n_folds": 5,
+      "cv_design": "GroupKFold by commercial name, 5 outer folds; hyperparameters by inner 3-fold GroupKFold; random_state=42; registration-weighted fit and metrics"
+    },
+    {
+      "model": "Weighted mean baseline",
+      "weighted_RMSE_g_km_mean": 20.795350403018222,
+      "weighted_RMSE_g_km_std": 2.482094030356371,
+      "weighted_MAE_g_km_mean": 15.301348028458722,
+      "weighted_MAE_g_km_std": 1.6628649240948832,
+      "weighted_R2_mean": -0.09762019681973047,
+      "weighted_R2_std": 0.10408693395175574,
+      "RMSE_g_km_mean": 39.306164077087594,
+      "RMSE_g_km_std": 2.3948623678226175,
+      "MAE_g_km_mean": 26.02514730453482,
+      "MAE_g_km_std": 1.8905055624006581,
+      "R2_mean": -0.35676749412640385,
+      "R2_std": 0.1285752624169005,
+      "n_folds": 5,
+      "cv_design": "GroupKFold by commercial name, 5 outer folds; hyperparameters by inner 3-fold GroupKFold; random_state=42; registration-weighted fit and metrics"
+    }
+  ],
+  "vehicle_level_model_scope_warning": "The weighted linear model and Random Forest use only 2015 French EEA vehicle-level data (NEDC). The holdout is grouped by commercial model name. These are cross-sectional predictive/associational results, not a causal estimate or a measure of technological progress over time."
+}

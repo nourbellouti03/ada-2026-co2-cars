@@ -1,0 +1,35 @@
+{
+  "eurostat_source": "eurostat_road_eqr_carpda_custom_2026-11-15.xlsx",
+  "eurostat_rows_tidy": 9360,
+  "eurostat_geographies": 43,
+  "eurostat_missing_geography_rows": 416,
+  "eurostat_year_min": 2013,
+  "eurostat_year_max": 2025,
+  "eea_raw_files": [
+    {
+      "year": 2015,
+      "source_file": "eea_fr_2015_final.csv",
+      "records": 28051,
+      "registrations_nonmissing": 2010922.0
+    },
+    {
+      "year": 2016,
+      "source_file": "data_2016_fr.csv",
+      "records": 30404,
+      "registrations_nonmissing": 2167061.0
+    },
+    {
+      "year": 2024,
+      "source_file": "data2024fr_extract.csv.gz",
+      "records": 1820622,
+      "registrations_nonmissing": 1820622.0
+    }
+  ],
+  "eea_protocol_by_year": {
+    "2015": "NEDC",
+    "2016": "NEDC",
+    "2024": "WLTP"
+  },
+  "eea_2024_csv_note": "Quoted commas in the Type (T) field account for physical lines with 38 comma-separated fragments; RFC-style CSV parsing returns the declared 37 columns.",
+  "cleaning_policy": "No raw source is altered and no source rows are dropped in preparation. Invalid weights/emissions are reported and excluded only from the relevant weighted statistic."
+}

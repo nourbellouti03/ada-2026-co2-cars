@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+*.log
+.pytest_cache/
+.vscode/
+# Original EEA 2024 file (~434 MB, above GitHub's limit); the repository
+# holds data/raw/data2024fr_extract.csv.gz instead.
+data/raw/data2024fr.csv
+# Course slides used as reference; not part of the submission
+docs/cours/

@@ -1,0 +1,82 @@
+year,motorisation,scenario,mean_g_km,registrations_all,registrations_with_value,measurement_coverage_pct,interpretation
+2015,Battery electric,low_minus20pct,0.0,17660.0,17660.0,100.0,Estimated WLTP
+2015,Battery electric,central,0.0,17660.0,17660.0,100.0,Estimated WLTP
+2015,Battery electric,high_plus20pct,0.0,17660.0,17660.0,100.0,Estimated WLTP
+2015,Diesel - conventional,low_minus20pct,131.2398438425008,1182355.0,1182355.0,100.0,Estimated WLTP
+2015,Diesel - conventional,central,136.47743884704678,1182355.0,1182355.0,100.0,Estimated WLTP
+2015,Diesel - conventional,high_plus20pct,141.71503385159278,1182355.0,1182355.0,100.0,Estimated WLTP
+2015,Diesel - hybrid (HEV/PHEV),low_minus20pct,76.13915377777778,90.0,90.0,100.0,Estimated WLTP
+2015,Diesel - hybrid (HEV/PHEV),central,83.24894222222221,90.0,90.0,100.0,Estimated WLTP
+2015,Diesel - hybrid (HEV/PHEV),high_plus20pct,90.35873066666666,90.0,90.0,100.0,Estimated WLTP
+2015,E85,low_minus20pct,244.9977900854701,234.0,234.0,100.0,Estimated WLTP
+2015,E85,central,250.83484444444446,234.0,234.0,100.0,Estimated WLTP
+2015,E85,high_plus20pct,256.6718988034188,234.0,234.0,100.0,Estimated WLTP
+2015,Hydrogen / fuel cell,low_minus20pct,0.0,10.0,10.0,100.0,Estimated WLTP
+2015,Hydrogen / fuel cell,central,0.0,10.0,10.0,100.0,Estimated WLTP
+2015,Hydrogen / fuel cell,high_plus20pct,0.0,10.0,10.0,100.0,Estimated WLTP
+2015,LPG,low_minus20pct,154.49954160337555,1422.0,1422.0,100.0,Estimated WLTP
+2015,LPG,central,159.24362531645568,1422.0,1422.0,100.0,Estimated WLTP
+2015,LPG,high_plus20pct,163.98770902953586,1422.0,1422.0,100.0,Estimated WLTP
+2015,Natural gas / biomethane,low_minus20pct,112.99655954802262,177.0,177.0,100.0,Estimated WLTP
+2015,Natural gas / biomethane,central,117.67225310734463,177.0,177.0,100.0,Estimated WLTP
+2015,Natural gas / biomethane,high_plus20pct,122.34794666666666,177.0,177.0,100.0,Estimated WLTP
+2015,Petrol - conventional,low_minus20pct,133.43144945043124,803248.0,803248.0,100.0,Estimated WLTP
+2015,Petrol - conventional,central,138.06897201760853,803248.0,803248.0,100.0,Estimated WLTP
+2015,Petrol - conventional,high_plus20pct,142.7064945847858,803248.0,803248.0,100.0,Estimated WLTP
+2015,Petrol - hybrid (HEV/PHEV),low_minus20pct,64.8789296821516,5726.0,5726.0,100.0,Estimated WLTP
+2015,Petrol - hybrid (HEV/PHEV),central,70.28710080335313,5726.0,5726.0,100.0,Estimated WLTP
+2015,Petrol - hybrid (HEV/PHEV),high_plus20pct,75.69527192455467,5726.0,5726.0,100.0,Estimated WLTP
+2016,Battery electric,low_minus20pct,0.0,22689.0,22689.0,100.0,Estimated WLTP
+2016,Battery electric,central,0.0,22689.0,22689.0,100.0,Estimated WLTP
+2016,Battery electric,high_plus20pct,0.0,22689.0,22689.0,100.0,Estimated WLTP
+2016,Diesel - conventional,low_minus20pct,129.0572176542587,1167179.0,1167179.0,100.0,Estimated WLTP
+2016,Diesel - conventional,central,134.32990510076004,1167179.0,1167179.0,100.0,Estimated WLTP
+2016,Diesel - conventional,high_plus20pct,139.60259254726137,1167179.0,1167179.0,100.0,Estimated WLTP
+2016,Diesel - hybrid (HEV/PHEV),low_minus20pct,83.60447877394637,261.0,261.0,100.0,Estimated WLTP
+2016,Diesel - hybrid (HEV/PHEV),central,92.19621149425289,261.0,261.0,100.0,Estimated WLTP
+2016,Diesel - hybrid (HEV/PHEV),high_plus20pct,100.78794421455939,261.0,261.0,100.0,Estimated WLTP
+2016,E85,low_minus20pct,164.66191793357936,1084.0,1084.0,100.0,Estimated WLTP
+2016,E85,central,169.71784944649443,1084.0,1084.0,100.0,Estimated WLTP
+2016,E85,high_plus20pct,174.7737809594096,1084.0,1084.0,100.0,Estimated WLTP
+2016,Hydrogen / fuel cell,low_minus20pct,0.0,13.0,13.0,100.0,Estimated WLTP
+2016,Hydrogen / fuel cell,central,0.0,13.0,13.0,100.0,Estimated WLTP
+2016,Hydrogen / fuel cell,high_plus20pct,0.0,13.0,13.0,100.0,Estimated WLTP
+2016,LPG,low_minus20pct,138.9288083478261,230.0,230.0,100.0,Estimated WLTP
+2016,LPG,central,143.68166260869563,230.0,230.0,100.0,Estimated WLTP
+2016,LPG,high_plus20pct,148.4345168695652,230.0,230.0,100.0,Estimated WLTP
+2016,Natural gas / biomethane,low_minus20pct,121.90974777070065,314.0,314.0,100.0,Estimated WLTP
+2016,Natural gas / biomethane,central,126.69610191082803,314.0,314.0,100.0,Estimated WLTP
+2016,Natural gas / biomethane,high_plus20pct,131.4824560509554,314.0,314.0,100.0,Estimated WLTP
+2016,Petrol - conventional,low_minus20pct,133.76405007491252,967929.0,967929.0,100.0,Estimated WLTP
+2016,Petrol - conventional,central,138.43761425807057,967929.0,967929.0,100.0,Estimated WLTP
+2016,Petrol - conventional,high_plus20pct,143.11117844122865,967929.0,967929.0,100.0,Estimated WLTP
+2016,Petrol - hybrid (HEV/PHEV),low_minus20pct,67.90715440369465,7362.0,7362.0,100.0,Estimated WLTP
+2016,Petrol - hybrid (HEV/PHEV),central,73.4373591958707,7362.0,7362.0,100.0,Estimated WLTP
+2016,Petrol - hybrid (HEV/PHEV),high_plus20pct,78.96756398804673,7362.0,7362.0,100.0,Estimated WLTP
+2024,Battery electric,low_minus20pct,0.0,301108.0,301108.0,100.0,Observed WLTP
+2024,Battery electric,central,0.0,301108.0,301108.0,100.0,Observed WLTP
+2024,Battery electric,high_plus20pct,0.0,301108.0,301108.0,100.0,Observed WLTP
+2024,Diesel - conventional,low_minus20pct,138.37177245500573,142407.0,142407.0,100.0,Observed WLTP
+2024,Diesel - conventional,central,138.37177245500573,142407.0,142407.0,100.0,Observed WLTP
+2024,Diesel - conventional,high_plus20pct,138.37177245500573,142407.0,142407.0,100.0,Observed WLTP
+2024,Diesel - hybrid (HEV/PHEV),low_minus20pct,96.56515988852676,21171.0,21171.0,100.0,Observed WLTP
+2024,Diesel - hybrid (HEV/PHEV),central,96.56515988852676,21171.0,21171.0,100.0,Observed WLTP
+2024,Diesel - hybrid (HEV/PHEV),high_plus20pct,96.56515988852676,21171.0,21171.0,100.0,Observed WLTP
+2024,E85,low_minus20pct,123.72382504351691,27001.0,27001.0,100.0,Observed WLTP
+2024,E85,central,123.72382504351691,27001.0,27001.0,100.0,Observed WLTP
+2024,E85,high_plus20pct,123.72382504351691,27001.0,27001.0,100.0,Observed WLTP
+2024,Hydrogen / fuel cell,low_minus20pct,0.0,531.0,531.0,100.0,Observed WLTP
+2024,Hydrogen / fuel cell,central,0.0,531.0,531.0,100.0,Observed WLTP
+2024,Hydrogen / fuel cell,high_plus20pct,0.0,531.0,531.0,100.0,Observed WLTP
+2024,LPG,low_minus20pct,115.56904290996647,58145.0,58145.0,100.0,Observed WLTP
+2024,LPG,central,115.56904290996647,58145.0,58145.0,100.0,Observed WLTP
+2024,LPG,high_plus20pct,115.56904290996647,58145.0,58145.0,100.0,Observed WLTP
+2024,Natural gas / biomethane,low_minus20pct,100.33840304182509,263.0,263.0,100.0,Observed WLTP
+2024,Natural gas / biomethane,central,100.33840304182509,263.0,263.0,100.0,Observed WLTP
+2024,Natural gas / biomethane,high_plus20pct,100.33840304182509,263.0,263.0,100.0,Observed WLTP
+2024,Petrol - conventional,low_minus20pct,127.15373163744378,568276.0,568276.0,100.0,Observed WLTP
+2024,Petrol - conventional,central,127.15373163744378,568276.0,568276.0,100.0,Observed WLTP
+2024,Petrol - conventional,high_plus20pct,127.15373163744378,568276.0,568276.0,100.0,Observed WLTP
+2024,Petrol - hybrid (HEV/PHEV),low_minus20pct,95.84251125805164,701720.0,701720.0,100.0,Observed WLTP
+2024,Petrol - hybrid (HEV/PHEV),central,95.84251125805164,701720.0,701720.0,100.0,Observed WLTP
+2024,Petrol - hybrid (HEV/PHEV),high_plus20pct,95.84251125805164,701720.0,701720.0,100.0,Observed WLTP

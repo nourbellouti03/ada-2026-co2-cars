@@ -1,0 +1,157 @@
+geo,year,motor_energy,registrations,source_sheet,geo_source,motor_energy_clean,powertrain,total_registrations,market_share_pct,observed_registrations,observed_leaf_sum,coverage_pct,unallocated_or_unreported,unallocated_share_pct
+France,2013,Electricity,8781.0,Sheet 11,France,Electricity,Battery electric,1756953.0,0.49978570855338755,8781.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2013,Diesel (excluding hybrids),1168194.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,1756953.0,66.48976950436352,1168194.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2013,Hybrid diesel-electric,13694.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,1756953.0,0.7794175484489341,13694.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2013,Plug-in hybrid diesel-electric,241.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,1756953.0,0.013716929251949254,241.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2013,Hydrogen and fuel cells,1.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,1756953.0,5.6916718887756244e-05,1.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2013,Liquefied petroleum gases (LPG),0.0,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,1756953.0,0.0,0.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2013,Natural gas,19.0,Sheet 14,France,Natural gas,Natural gas,1756953.0,0.0010814176588673687,19.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2013,Other renewable fuels,238.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,1756953.0,0.013546179095285988,238.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2013,Other,86.0,Sheet 16,France,Other,Other reported energy,1756953.0,0.004894837824347037,86.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2013,Petrol (excluding hybrids),530054.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,1756953.0,30.168934513330747,530054.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2013,Hybrid electric-petrol,32194.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,1756953.0,1.8323768478724245,32194.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2013,Plug-in hybrid petrol-electric,601.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,1756953.0,0.0342069480515415,601.0,1754103.0,99.8377873511699,2850.0,0.1622126488301053
+France,2014,Electricity,10567.0,Sheet 11,France,Electricity,Battery electric,1765855.0,0.5984070039725798,10567.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2014,Diesel (excluding hybrids),1119954.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,1765855.0,63.422761211990796,1119954.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2014,Hybrid diesel-electric,9313.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,1765855.0,0.5273932457647995,9313.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2014,Plug-in hybrid diesel-electric,186.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,1765855.0,0.010533141169575079,186.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2014,Hydrogen and fuel cells,1.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,1765855.0,5.662979123427462e-05,1.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2014,Liquefied petroleum gases (LPG),0.0,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,1765855.0,0.0,0.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2014,Natural gas,27.0,Sheet 14,France,Natural gas,Natural gas,1765855.0,0.0015290043633254145,27.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2014,Other renewable fuels,254.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,1765855.0,0.014383966973505751,254.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2014,Other,38.0,Sheet 16,France,Other,Other reported energy,1765855.0,0.002151932066902435,38.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2014,Petrol (excluding hybrids),589522.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,1765855.0,33.384507788012044,589522.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2014,Hybrid electric-petrol,31829.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,1765855.0,1.8024696251957266,31829.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2014,Plug-in hybrid petrol-electric,1850.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,1765855.0,0.10476511378340804,1850.0,1763541.0,99.86895866308389,2314.0,0.13104133691611144
+France,2015,Electricity,17269.0,Sheet 11,France,Electricity,Battery electric,1886229.0,0.9155304048447989,17269.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2015,Diesel (excluding hybrids),1070443.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,1886229.0,56.75042637982981,1070443.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2015,Hybrid diesel-electric,18870.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,1886229.0,1.0004087520656295,18870.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2015,Plug-in hybrid diesel-electric,90.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,1886229.0,0.004771424890615084,90.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2015,Hydrogen and fuel cells,10.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,1886229.0,0.0005301583211794539,10.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2015,Liquefied petroleum gases (LPG),0.0,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,1886229.0,0.0,0.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2015,Natural gas,46.0,Sheet 14,France,Natural gas,Natural gas,1886229.0,0.0024387282774254878,46.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2015,Other renewable fuels,231.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,1886229.0,0.012246657219245382,231.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2015,Other,46.0,Sheet 16,France,Other,Other reported energy,1886229.0,0.0024387282774254878,46.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2015,Petrol (excluding hybrids),736108.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,1886229.0,39.02537814867654,736108.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2015,Hybrid electric-petrol,35950.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,1886229.0,1.9059191646401366,35950.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2015,Plug-in hybrid petrol-electric,5587.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,1886229.0,0.29619945404296083,5587.0,1884650.0,99.91628800108576,1579.0,0.08371199891423575
+France,2016,Electricity,21758.0,Sheet 11,France,Electricity,Battery electric,1984471.0,1.0964130995111545,21758.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2016,Diesel (excluding hybrids),1027912.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,1984471.0,51.79778389303748,1027912.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2016,Hybrid diesel-electric,4522.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,1984471.0,0.22786929111083004,4522.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2016,Plug-in hybrid diesel-electric,261.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,1984471.0,0.013152119632889571,261.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2016,Hydrogen and fuel cells,9.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,1984471.0,0.00045352136665136457,9.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2016,Liquefied petroleum gases (LPG),47.0,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,1984471.0,0.002368389359179348,47.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2016,Natural gas,10.0,Sheet 14,France,Natural gas,Natural gas,1984471.0,0.0005039126296126272,10.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2016,Other renewable fuels,1062.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,1984471.0,0.05351552126486101,1062.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2016,Other,83.0,Sheet 16,France,Other,Other reported energy,1984471.0,0.004182474825784806,83.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2016,Petrol (excluding hybrids),874838.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,1984471.0,44.08419170650516,874838.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2016,Hybrid electric-petrol,46301.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,1984471.0,2.3331658663694252,46301.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2016,Plug-in hybrid petrol-electric,7218.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,1984471.0,0.36372413605439435,7218.0,1984021.0,99.97732393166743,450.0,0.022676068332568227
+France,2017,Electricity,25368.0,Sheet 11,France,Electricity,Battery electric,2157670.0,1.1757126900777226,25368.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2017,Diesel (excluding hybrids),1013099.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,2157670.0,46.953380266676554,1013099.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2017,Hybrid diesel-electric,1031.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,2157670.0,0.04778302520774724,1031.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2017,Plug-in hybrid diesel-electric,288.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,2157670.0,0.013347731580825613,288.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2017,Hydrogen and fuel cells,57.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,2157670.0,0.0026417385420384027,57.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2017,Liquefied petroleum gases (LPG),0.0,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,2157670.0,0.0,0.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2017,Natural gas,26.0,Sheet 14,France,Natural gas,Natural gas,2157670.0,0.001205003545491201,26.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2017,Other renewable fuels,0.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,2157670.0,0.0,0.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2017,Other,113.0,Sheet 16,France,Other,Other reported energy,2157670.0,0.005237130793865605,113.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2017,Petrol (excluding hybrids),1034534.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,2157670.0,47.946812997353625,1034534.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2017,Hybrid electric-petrol,70320.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,2157670.0,3.2590711276515876,70320.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2017,Plug-in hybrid petrol-electric,11801.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,2157670.0,0.5469325707823717,11801.0,2156637.0,99.95212428221183,1033.0,0.047875717788169646
+France,2018,Electricity,31687.0,Sheet 11,France,Electricity,Battery electric,2223581.0,1.425043657055893,31687.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2018,Diesel (excluding hybrids),856583.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,2223581.0,38.52268030712621,856583.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2018,Hybrid diesel-electric,2794.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,2223581.0,0.12565316936958895,2794.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2018,Plug-in hybrid diesel-electric,246.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,2223581.0,0.01106323538472401,246.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2018,Hydrogen and fuel cells,36.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,2223581.0,0.0016190100563010749,36.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2018,Liquefied petroleum gases (LPG),1.0,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,2223581.0,4.4972501563918744e-05,1.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2018,Natural gas,20.0,Sheet 14,France,Natural gas,Natural gas,2223581.0,0.0008994500312783748,20.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2018,Other renewable fuels,0.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,2223581.0,0.0,0.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2018,Other,11.0,Sheet 16,France,Other,Other reported energy,2223581.0,0.0004946975172031062,11.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2018,Petrol (excluding hybrids),1224694.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,2223581.0,55.0775528303219,1224694.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2018,Hybrid electric-petrol,90727.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,2223581.0,4.080220149389656,90727.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2018,Plug-in hybrid petrol-electric,14507.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,2223581.0,0.6524160801877692,14507.0,2221306.0,99.89768755894208,2275.0,0.10231244105791515
+France,2019,Electricity,43564.0,Sheet 11,France,Electricity,Battery electric,2258277.0,1.9290813305896486,43564.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2019,Diesel (excluding hybrids),761198.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,2258277.0,33.707025311775304,761198.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2019,Hybrid diesel-electric,11434.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,2258277.0,0.5063152128813251,11434.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2019,Plug-in hybrid diesel-electric,779.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,2258277.0,0.03449532541844955,779.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2019,Hydrogen and fuel cells,63.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,2258277.0,0.0027897374857025954,63.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2019,Liquefied petroleum gases (LPG),1.0,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,2258277.0,4.4281547392104685e-05,1.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2019,Natural gas,230.0,Sheet 14,France,Natural gas,Natural gas,2258277.0,0.010184755900184079,230.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2019,Other renewable fuels,0.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,2258277.0,0.0,0.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2019,Other,3.0,Sheet 16,France,Other,Other reported energy,2258277.0,0.00013284464217631407,3.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2019,Petrol (excluding hybrids),1322937.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,2258277.0,58.5816974622688,1322937.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2019,Hybrid electric-petrol,97951.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,2258277.0,4.337421848604047,97951.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2019,Plug-in hybrid petrol-electric,18010.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,2258277.0,0.7975106685318055,18010.0,2256170.0,99.90669877964483,2107.0,0.09330122035516458
+France,2020,Electricity,112499.0,Sheet 11,France,Electricity,Battery electric,1693530.0,6.6428702178290315,112499.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2020,Diesel (excluding hybrids),513168.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,1693530.0,30.30167756107066,513168.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2020,Hybrid diesel-electric,23578.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,1693530.0,1.392239877652005,23578.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2020,Plug-in hybrid diesel-electric,2396.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,1693530.0,0.14147963130266367,2396.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2020,Hydrogen and fuel cells,211.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,1693530.0,0.01245918289017614,211.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2020,Liquefied petroleum gases (LPG),0.0,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,1693530.0,0.0,0.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2020,Natural gas,320.0,Sheet 14,France,Natural gas,Natural gas,1693530.0,0.018895443245764764,320.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2020,Other renewable fuels,0.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,1693530.0,0.0,0.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2020,Other,2.0,Sheet 16,France,Other,Other reported energy,1693530.0,0.00011809652028602977,2.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2020,Petrol (excluding hybrids),802718.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,1693530.0,47.39910128548062,802718.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2020,Hybrid electric-petrol,149738.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,1693530.0,8.841768377294763,149738.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2020,Plug-in hybrid petrol-electric,72565.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,1693530.0,4.284836997277875,72565.0,1677195.0,99.03544667056386,16335.0,0.9645533294361481
+France,2021,Electricity,165566.0,Sheet 11,France,Electricity,Battery electric,1708675.0,9.689730346613604,165566.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2021,Diesel (excluding hybrids),354949.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,1708675.0,20.773347769470497,354949.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2021,Hybrid diesel-electric,36979.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,1708675.0,2.1641915519335155,36979.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2021,Plug-in hybrid diesel-electric,7236.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,1708675.0,0.423486034500417,7236.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2021,Hydrogen and fuel cells,61.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,1708675.0,0.003570017703776318,61.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2021,Liquefied petroleum gases (LPG),0.0,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,1708675.0,0.0,0.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2021,Natural gas,170.0,Sheet 14,France,Natural gas,Natural gas,1708675.0,0.009949229666261869,170.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2021,Other renewable fuels,0.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,1708675.0,0.0,0.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2021,Other,1.0,Sheet 16,France,Other,Other reported energy,1708675.0,5.85248803897757e-05,1.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2021,Petrol (excluding hybrids),700919.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,1708675.0,41.0212006379212,700919.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2021,Hybrid electric-petrol,262497.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,1708675.0,15.362605527674953,262497.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2021,Plug-in hybrid petrol-electric,134006.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,1708675.0,7.842685121512282,134006.0,1662384.0,97.29082476187689,46291.0,2.709175238123107
+France,2022,Electricity,207171.0,Sheet 11,France,Electricity,Battery electric,1576950.0,13.137448872824123,207171.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2022,Diesel (excluding hybrids),241783.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,1576950.0,15.332318716509718,241783.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2022,Hybrid diesel-electric,25547.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,1576950.0,1.6200259995561053,25547.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2022,Plug-in hybrid diesel-electric,6240.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,1576950.0,0.3957005612099306,6240.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2022,Hydrogen and fuel cells,193.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,1576950.0,0.012238815434858429,193.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2022,Liquefied petroleum gases (LPG),0.0,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,1576950.0,0.0,0.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2022,Natural gas,109.0,Sheet 14,France,Natural gas,Natural gas,1576950.0,0.0069120771108785945,109.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2022,Other renewable fuels,0.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,1576950.0,0.0,0.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2022,Other,1.0,Sheet 16,France,Other,Other reported energy,1576950.0,6.34135514759504e-05,1.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2022,Petrol (excluding hybrids),611179.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,1576950.0,38.7570309775199,611179.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2022,Hybrid electric-petrol,316690.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,1576950.0,20.082437616918735,316690.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2022,Plug-in hybrid petrol-electric,121196.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,1576950.0,7.685468784679286,121196.0,1530109.0,97.02964583531501,46841.0,2.970354164684993
+France,2023,Electricity,303590.0,Sheet 11,France,Electricity,Battery electric,1841326.0,16.487574715178084,303590.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2023,Diesel (excluding hybrids),196837.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,1841326.0,10.689959301068903,196837.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2023,Hybrid diesel-electric,21958.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,1841326.0,1.1925101801636429,21958.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2023,Plug-in hybrid diesel-electric,4463.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,1841326.0,0.2423796763853875,4463.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2023,Hydrogen and fuel cells,306.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,1841326.0,0.016618458654252422,306.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2023,Liquefied petroleum gases (LPG),0.0,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,1841326.0,0.0,0.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2023,Natural gas,98.0,Sheet 14,France,Natural gas,Natural gas,1841326.0,0.005322251464433783,98.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2023,Other renewable fuels,0.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,1841326.0,0.0,0.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2023,Other,4.0,Sheet 16,France,Other,Other reported energy,1841326.0,0.00021723475365035847,4.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2023,Petrol (excluding hybrids),672770.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,1841326.0,36.53725630333792,672770.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2023,Hybrid electric-petrol,420146.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,1841326.0,22.81757820179588,420146.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2023,Plug-in hybrid petrol-electric,158373.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,1841326.0,8.601029909967057,158373.0,1778545.0,96.59044623276921,62781.0,3.4095537672307894
+France,2024,Electricity,295053.0,Sheet 11,France,Electricity,Battery electric,1781580.0,16.561310746640622,295053.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2024,Diesel (excluding hybrids),152223.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,1781580.0,8.544269693193682,152223.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2024,Hybrid diesel-electric,13871.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,1781580.0,0.7785785650939054,13871.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2024,Plug-in hybrid diesel-electric,7020.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,1781580.0,0.39403226349644693,7020.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2024,Hydrogen and fuel cells,531.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,1781580.0,0.02980500454652612,531.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2024,Liquefied petroleum gases (LPG),,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,1781580.0,,0.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2024,Natural gas,81.0,Sheet 14,France,Natural gas,Natural gas,1781580.0,0.004546526117266696,81.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2024,Other renewable fuels,0.0,Sheet 13,France,Other renewable fuels,Other renewable fuels,1781580.0,0.0,0.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2024,Other,2.0,Sheet 16,France,Other,Other reported energy,1781580.0,0.00011225990413004187,2.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2024,Petrol (excluding hybrids),530232.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,1781580.0,29.761896743340184,530232.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2024,Hybrid electric-petrol,585851.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,1781580.0,32.88378854724458,585851.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2024,Plug-in hybrid petrol-electric,140074.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,1781580.0,7.862346905555742,140074.0,1724938.0,96.82068725513308,56642.0,3.179312744866916
+France,2025,Electricity,330890.0,Sheet 11,France,Electricity,Battery electric,1690293.0,19.575896013294734,330890.0,1690293.0,100.0,0.0,0.0
+France,2025,Diesel (excluding hybrids),105372.0,Sheet 7,France,Diesel (excluding hybrids),Diesel - conventional,1690293.0,6.2339487887602925,105372.0,1690293.0,100.0,0.0,0.0
+France,2025,Hybrid diesel-electric,15976.0,Sheet 8,France,Hybrid diesel-electric,Diesel - full hybrid,1690293.0,0.9451615784955627,15976.0,1690293.0,100.0,0.0,0.0
+France,2025,Plug-in hybrid diesel-electric,1824.0,Sheet 9,France,Plug-in hybrid diesel-electric,Diesel - plug-in hybrid,1690293.0,0.10791028537655897,1824.0,1690293.0,100.0,0.0,0.0
+France,2025,Hydrogen and fuel cells,311.0,Sheet 12,France,Hydrogen and fuel cells,Hydrogen / fuel cell,1690293.0,0.018399176947428642,311.0,1690293.0,100.0,0.0,0.0
+France,2025,Liquefied petroleum gases (LPG),,Sheet 15,France,Liquefied petroleum gases (LPG),LPG,1690293.0,,0.0,1690293.0,100.0,0.0,0.0
+France,2025,Natural gas,55849.0,Sheet 14,France,Natural gas,Natural gas,1690293.0,3.3041017149097818,55849.0,1690293.0,100.0,0.0,0.0
+France,2025,Other renewable fuels,,Sheet 13,France,Other renewable fuels,Other renewable fuels,1690293.0,,0.0,1690293.0,100.0,0.0,0.0
+France,2025,Other,,Sheet 16,France,Other,Other reported energy,1690293.0,,0.0,1690293.0,100.0,0.0,0.0
+France,2025,Petrol (excluding hybrids),364517.0,Sheet 3,France,Petrol (excluding hybrids),Petrol - conventional,1690293.0,21.565314415903043,364517.0,1690293.0,100.0,0.0,0.0
+France,2025,Hybrid electric-petrol,707609.0,Sheet 4,France,Hybrid electric-petrol,Petrol - full hybrid,1690293.0,41.863097108016184,707609.0,1690293.0,100.0,0.0,0.0
+France,2025,Plug-in hybrid petrol-electric,107945.0,Sheet 5,France,Plug-in hybrid petrol-electric,Petrol - plug-in hybrid,1690293.0,6.386170918296413,107945.0,1690293.0,100.0,0.0,0.0

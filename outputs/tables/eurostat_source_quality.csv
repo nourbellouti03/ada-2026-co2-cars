@@ -1,0 +1,2 @@
+source_file,rows,missing_geography_rows,missing_registration_values,valid_geographies,year_min,year_max,note
+eurostat_road_eqr_carpda_custom_2026-11-15.xlsx,9360,416,2619,43,2013,2025,Eurostat ':' and 'Special value' geography placeholders are retained as missing geo keys; no registrations are imputed.

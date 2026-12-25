@@ -1,0 +1,110 @@
+{
+  "validation_passed": true,
+  "checks": {
+    "all_eea_source_rows_final_france_and_expected_year": {
+      "pass": true,
+      "records_by_year": {
+        "2015": 28051,
+        "2016": 30404,
+        "2024": 1820622
+      }
+    },
+    "no_duplicate_eea_ids": {
+      "pass": true,
+      "duplicate_ID_rows_by_year": {
+        "2015": 0,
+        "2016": 0,
+        "2024": 0
+      }
+    },
+    "protocols_kept_separate": {
+      "pass": true,
+      "registrations_by_protocol": {
+        "2015": {
+          "NEDC_reg": 2010922.0,
+          "WLTP_reg": 0.0
+        },
+        "2016": {
+          "NEDC_reg": 2167061.0,
+          "WLTP_reg": 0.0
+        },
+        "2024": {
+          "NEDC_reg": 0.0,
+          "WLTP_reg": 1820622.0
+        }
+      }
+    },
+    "kitagawa_identity_and_percentages": {
+      "pass": true,
+      "identity_error_g_km": 7.993605777301127e-15,
+      "mix_effect_g_km": 0.06825435154670538,
+      "within_effect_g_km": -1.2498929022224827
+    },
+    "eurostat_year_and_geography_coverage": {
+      "pass": true,
+      "rows": 9360,
+      "year_min": 2013,
+      "year_max": 2025,
+      "geographies": 43
+    },
+    "model_metrics_and_group_holdout": {
+      "pass": true,
+      "models": [
+        "Weighted mean baseline",
+        "OLS",
+        "Weighted least squares",
+        "Random forest"
+      ],
+      "train_test_commercial_name_overlap": 0
+    },
+    "groupkfold_cv_no_name_overlap": {
+      "pass": true,
+      "folds": 5,
+      "models": [
+        "Weighted mean baseline",
+        "Weighted least squares",
+        "Ridge, polynomial degree 2",
+        "Lasso, polynomial degree 2",
+        "Random forest",
+        "Gradient boosting (histogram)"
+      ]
+    },
+    "kmeans_kitagawa_matches_main_means": {
+      "pass": true,
+      "max_mean_gap_g_km": 2.842170943040401e-14,
+      "max_identity_error_g_km": 1.709743457922741e-14
+    },
+    "notebooks_valid": {
+      "pass": true,
+      "notebooks": [
+        {
+          "notebook": "01_data_preparation.ipynb",
+          "cells": 5,
+          "execution_errors": 0
+        },
+        {
+          "notebook": "02_descriptive_analysis.ipynb",
+          "cells": 5,
+          "execution_errors": 0
+        },
+        {
+          "notebook": "03_vehicle_level_models.ipynb",
+          "cells": 7,
+          "execution_errors": 0
+        },
+        {
+          "notebook": "04_robustness.ipynb",
+          "cells": 11,
+          "execution_errors": 0
+        }
+      ]
+    },
+    "figures_generated": {
+      "pass": true,
+      "count": 23
+    }
+  },
+  "scientific_scope_and_limits": [
+    "2015-2016 uses NEDC; 2024 uses WLTP. 2015/2016-2024 comparisons rely on the TNO NEDC-to-WLTP approximation and are reported for three scenarios (-20 %, central, +20 %)."
+  ]
+}

@@ -1,0 +1,2 @@
+year0,year1,protocol,mean_year0_g_km,mean_year1_g_km,total_change_g_km,mix_effect_g_km,within_effect_g_km,mix_effect_pct_of_total,within_effect_pct_of_total,decomposition_check_g_km,registrations_year0,registrations_year1
+2015,2016,NEDC,110.99023830859674,109.80859975792097,-1.1816385506757712,0.004943252001546661,-1.1865818026773134,-0.4183387550041972,100.41833875500382,-1.1816385506757667,2010922.0,2167061.0
