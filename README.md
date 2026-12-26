@@ -3,7 +3,7 @@
 Reproducible technical pipeline for studying changes in the powertrain mix and
 vehicle-level CO2 characteristics of newly registered passenger cars.
 
-Video: link to be added
+Video: [recording.mp4](recording.mp4) (about 14 minutes)
 
 ## Main result (2015-2024)
 
